@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <!-- Subtle dark background to blend with existing gradient -->
+  <defs>
+    <!-- Grain texture -->
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0 0 0.05"/>
+      </feComponentTransfer>
+    </filter>
+
+    <!-- Reusable sneaker outline path (stylized) -->
+    <symbol id="sneaker" viewBox="0 0 200 80">
+      <!-- Sole -->
+      <path d="M10,60 C50,80 150,80 190,60 C195,55 195,50 190,45 C150,55 50,55 10,45 C5,50 5,55 10,60 Z"
+            fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+      <!-- Upper body -->
+      <path d="M25,40 C45,25 80,20 110,28 L150,40 C162,44 172,46 180,44 C184,43 186,41 188,39 C189,44 187,50 182,54 C171,63 156,64 140,60 L90,50 C70,46 50,48 35,53 C29,55 24,48 25,40 Z"
+            fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+      <!-- Laces -->
+      <path d="M70,36 L105,44 M78,32 L113,40 M86,30 L121,38" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+      <!-- Heel detail -->
+      <path d="M30,46 C28,52 28,56 32,58" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+      <!-- Accent swoosh-like curve -->
+      <path d="M95,46 C115,44 130,50 145,55" stroke="#ff6b35" stroke-opacity="0.35" stroke-width="3" fill="none"/>
+    </symbol>
+
+    <!-- Soft spotlight gradient overlay circles -->
+    <radialGradient id="accentGlow" cx="0.8" cy="0.2" r="0.6">
+      <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="accentGlow2" cx="0.2" cy="0.8" r="0.7">
+      <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Transparent background; we rely on CSS gradient beneath -->
+  <rect x="0" y="0" width="1600" height="900" fill="transparent"/>
+
+  <!-- Glow accents to add depth -->
+  <rect x="0" y="0" width="1600" height="900" fill="url(#accentGlow)"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#accentGlow2)"/>
+
+  <!-- Patterned sneaker outlines across canvas -->
+  <g>
+    <use href="#sneaker" x="80" y="90" width="260" height="104"/>
+    <use href="#sneaker" x="400" y="60" width="240" height="96" transform="rotate(-6 520 108)"/>
+    <use href="#sneaker" x="720" y="80" width="280" height="110" transform="rotate(5 860 135)"/>
+    <use href="#sneaker" x="1040" y="100" width="250" height="100" transform="rotate(-8 1165 150)"/>
+
+    <use href="#sneaker" x="120" y="320" width="250" height="100" transform="rotate(8 245 370)"/>
+    <use href="#sneaker" x="450" y="300" width="270" height="108" transform="rotate(-3 585 354)"/>
+    <use href="#sneaker" x="800" y="320" width="260" height="104" transform="rotate(7 930 372)"/>
+    <use href="#sneaker" x="1120" y="300" width="280" height="110" transform="rotate(-5 1260 355)"/>
+
+    <use href="#sneaker" x="200" y="560" width="260" height="104" transform="rotate(-7 330 612)"/>
+    <use href="#sneaker" x="540" y="580" width="250" height="100" transform="rotate(4 665 630)"/>
+    <use href="#sneaker" x="880" y="560" width="270" height="108" transform="rotate(-2 1015 614)"/>
+    <use href="#sneaker" x="1180" y="580" width="260" height="104" transform="rotate(6 1310 632)"/>
+  </g>
+
+  <!-- Soft grid lines for tech vibe -->
+  <g stroke="#ffffff" stroke-opacity="0.06">
+    <path d="M0,150 L1600,150"/>
+    <path d="M0,300 L1600,300"/>
+    <path d="M0,450 L1600,450"/>
+    <path d="M0,600 L1600,600"/>
+    <path d="M0,750 L1600,750"/>
+    <path d="M200,0 L200,900"/>
+    <path d="M400,0 L400,900"/>
+    <path d="M600,0 L600,900"/>
+    <path d="M800,0 L800,900"/>
+    <path d="M1000,0 L1000,900"/>
+    <path d="M1200,0 L1200,900"/>
+    <path d="M1400,0 L1400,900"/>
+  </g>
+
+  <!-- Apply grain/noise for subtle texture -->
+  <rect x="0" y="0" width="1600" height="900" filter="url(#noise)" fill="#000" fill-opacity="0"/>
+</svg>

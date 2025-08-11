@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="km" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('ទំព័រដើម', '/css/home.css')}">
+</head>
+<body>
+    <div th:replace="~{fragments :: header(true)}"></div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>ផ្សារអនឡាញស្បែកជើងគុណភាពខ្ពស់</h1>
+                <p>រកឃើញស្បែកជើងថ្មីៗ និងពិសេសពីម៉ាកល្បីៗទូទាំងពិភពលោក</p>
+                <div class="hero-buttons">
+                    <a href="#sneakers" class="btn btn-primary">ទិញឥឡូវនេះ</a>
+                    <a href="#about" class="btn btn-secondary">ស្វែងយល់បន្ថែម</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label class="filter-label">ម៉ាក:</label>
+                        <select class="filter-select" onchange="filterByBrand(this.value)">
+                            <option value="">ម៉ាកទាំងអស់</option>
+                            <option value="Nike">Nike</option>
+                            <option value="Adidas">Adidas</option>
+                            <option value="Converse">Converse</option>
+                            <option value="Vans">Vans</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">ប្រភេទ:</label>
+                        <select class="filter-select" onchange="filterByCategory(this.value)">
+                            <option value="">ប្រភេទទាំងអស់</option>
+                            <option value="Basketball">បាល់បោះ</option>
+                            <option value="Running">រត់</option>
+                            <option value="Lifestyle">រៀងរាល់ថ្ងៃ</option>
+                            <option value="Skateboarding">ស្គេតបូដ៍</option>
+                        </select>
+                    </div>
+                    <a href="#" class="clear-filters" onclick="clearFilters()">សម្អាតតម្រង</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="sneakers-section" id="sneakers">
+            <div class="container">
+                <div class="sneakers-grid">
+                    <div class="sneaker-card" th:each="sneaker : ${sneakers}" 
+                         th:data-brand="${sneaker.brand}"
+                         th:data-category="${sneaker.category}"
+                         th:onclick="'window.location.href=\'/sneaker/' + ${sneaker.id} + '\''">
+                        <img th:src="${sneaker.imageUrl}" th:alt="${sneaker.name}" class="sneaker-image">
+                        <div class="sneaker-info">
+                            <div class="sneaker-brand" th:text="${sneaker.brand}">ម៉ាក</div>
+                            <h3 class="sneaker-name" th:text="${sneaker.name}">ឈ្មោះស្បែកជើង</h3>
+                            <div class="sneaker-description" th:text="${sneaker.description}">ពិពណ៌នា</div>
+                            <div class="sneaker-details">
+                                <span class="sneaker-price" th:text="'$' + ${#numbers.formatDecimal(sneaker.price, 1, 2)}">$299.99</span>
+                                <span class="sneaker-size" th:text="${sneaker.size}">US 10</span>
+                            </div>
+                            <div class="sneaker-actions">
+                                <button class="quick-add-btn" 
+                                        th:onclick="'event.stopPropagation(); addToCart(' + ${sneaker.id} + ')'">
+                                    <span>បន្ថែមរហ័ស</span>
+                                </button>
+                                <a th:href="@{'/sneaker/' + ${sneaker.id}}" class="view-details-btn">
+                                    <span>មើលព័ត៌មានលម្អិត</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments :: footer}"></div>
+
+    <script>
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => {
+                notification.remove();
+            });
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                ${type === 'success' ? 'background-color: #28a745;' : 
+                  type === 'error' ? 'background-color: #dc3545;' : 
+                  type === 'warning' ? 'background-color: #ffc107; color: #212529;' :
+                  'background-color: #17a2b8;'}
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Cart badge update
+        function updateCartBadge() {
+            fetch('/cart/count')
+                .then(response => response.text())
+                .then(count => {
+                    const badges = document.querySelectorAll('.cart-badge');
+                    badges.forEach(badge => {
+                        badge.textContent = count;
+                    });
+                })
+                .catch(error => {
+                    console.error('Error updating cart badge:', error);
+                });
+        }
+
+        // Filter functions
+        function filterByBrand(brand) {
+            const cards = document.querySelectorAll('.sneaker-card');
+            cards.forEach(card => {
+                if (brand === '' || card.dataset.brand === brand) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterByCategory(category) {
+            const cards = document.querySelectorAll('.sneaker-card');
+            cards.forEach(card => {
+                if (category === '' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function clearFilters() {
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.value = '';
+            });
+            document.querySelectorAll('.sneaker-card').forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        // Cart functions
+        function addToCart(sneakerId) {
+            fetch('/cart/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `sneakerId=${sneakerId}&quantity=1&size=US 10`
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    showNotification('បានបញ្ចូលកន្ត្រក!', 'success');
+                    updateCartBadge();
+                } else {
+                    showNotification('កំហុសពេលបញ្ចូលកន្ត្រក', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('កំហុសពេលបញ្ចូលកន្ត្រក', 'error');
+            });
+        }
+
+        // Add hover effects for sneaker cards
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.sneaker-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html> 

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="km" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('អំពីពួកយើង', '/css/about.css')}">
+</head>
+<body>
+    <div th:replace="~{fragments :: header(false)}"></div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>អំពី SneakerX</h1>
+                <p>យើងមានចិត្តស្រឡាញ់ក្នុងការផ្តល់ជូនអ្នកនូវស្បែកជើងល្អបំផុតពីទូទាំងលោក</p>
+            </div>
+        </section>
+
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <h2>ជួបក្រុមការងាររបស់យើង</h2>
+                <p class="team-intro">មនុស្សដែលមានជំនឿចំពោះ SneakerX ដែលធ្វើឱ្យអ្វីៗទាំងអស់ក្លាយជាការពិត</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="/img/cheng-phansivang.png" alt="Cheng Phansivang">
+                        </div>
+                        <div class="member-info">
+                            <h3>Cheng Phansivang</h3>
+                            <p class="position">member</p>
+                            <p class="bio"></p>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="/img/maneth.jpg" alt="San Simaneth">
+                        </div>
+                        <div class="member-info">
+                            <h3>San Simaneth</h3>
+                            <p class="position">team leader</p>
+                            <p class="bio"></p>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="/img/moa-sok-hun.png" alt="Mao Sok-Hun">
+                        </div>
+                        <div class="member-info">
+                            <h3>Mao Sok-Hun</h3>
+                            <p class="position">Member</p>
+                            <p class="bio"></p>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="/img/saroeun-rachy.png" alt="Saroeun Rachy">
+                        </div>
+                        <div class="member-info">
+                            <h3>Saroeun Rachy</h3>
+                            <p class="position">member</p>
+                            <p class="bio"></p>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="/img/savoen-sombath.png" alt="SAVOEUN SAMBATH">
+                        </div>
+                        <div class="member-info">
+                            <h3>SAVOEUN SAMBATH</h3>
+                            <p class="position">Member</p>
+                            <p class="bio"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact CTA -->
+        <section class="contact-cta">
+            <div class="container">
+                <h2>ទាក់ទងមកយើង</h2>
+                <p>មានសំណួរទេ? យើងរីករាយក្នុងការទទួលស្តាប់ពីអ្នក។ ផ្ញើសារមកយើង ហើយយើងនឹងឆ្លើយតបឱ្យបានឆាប់បំផុត។</p>
+                <a href="mailto:info@sneakerx.com" class="btn btn-primary">ទាក់ទងយើង</a>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments :: footer}"></div>
+
+    <script>
+        // Notification system (in case needed for future features)
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => {
+                notification.remove();
+            });
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                ${type === 'success' ? 'background-color: #28a745;' : 
+                  type === 'error' ? 'background-color: #dc3545;' : 
+                  type === 'warning' ? 'background-color: #ffc107; color: #212529;' :
+                  'background-color: #17a2b8;'}
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html> 

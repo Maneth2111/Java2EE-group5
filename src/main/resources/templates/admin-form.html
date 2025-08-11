@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="km" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${formTitle}, null)}"></head>
+<body>
+<div th:replace="~{fragments :: header(false)}"></div>
+<main class="container" style="padding: 24px 0;">
+    <a href="/admin/sneakers" class="btn btn-secondary" style="margin-bottom: 16px;">Back</a>
+
+    <div class="card" style="padding:16px;">
+        <h2 th:text="${formTitle}">Create Sneaker</h2>
+        <form th:action="${action}" method="post" th:object="${sneaker}" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input class="form-input" type="text" th:field="*{name}" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Brand</label>
+                <select class="form-select" th:field="*{brand}" required>
+                    <option value="">Select brand</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Converse">Converse</option>
+                    <option value="Vans">Vans</option>
+                </select>
+            </div>
+            <div class="form-group" style="grid-column: 1 / span 2;">
+                <label class="form-label">Description</label>
+                <textarea class="form-input" th:field="*{description}" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Price</label>
+                <input class="form-input" type="number" step="0.01" th:field="*{price}" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Stock Quantity</label>
+                <input class="form-input" type="number" th:field="*{stockQuantity}" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Colorway</label>
+                <input class="form-input" type="text" th:field="*{colorway}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Release Year</label>
+                <input class="form-input" type="text" th:field="*{releaseYear}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-select" th:field="*{category}">
+                    <option value="">Select category</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Running">Running</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                    <option value="Skateboarding">Skateboarding</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Condition</label>
+                <input class="form-input" type="text" th:field="*{condition}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Size</label>
+                <input class="form-input" type="text" th:field="*{size}" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / span 2;">
+                <label class="form-label">Image URL</label>
+                <input class="form-input" type="text" th:field="*{imageUrl}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Style Code</label>
+                <input class="form-input" type="text" th:field="*{styleCode}" />
+            </div>
+            <div style="grid-column: 1 / span 2; display:flex; gap: 12px;">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="/admin/sneakers" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<!-- Header Fragment -->
+<header th:fragment="header(showSearch)" class="header">
+    <div class="container">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <i class="fas fa-shoe-prints logo-icon"></i>
+                <span>SneakerX</span>
+            </a>
+            
+            <form th:if="${showSearch != null and showSearch}" class="search-container" action="/search" method="get">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" name="q" class="search-input" 
+                       th:value="${searchTerm}" 
+                       placeholder="ស្វែងរកស្បែកជើង ម៉ាក ពណ៌...">
+            </form>
+            
+            <nav class="nav">
+                <a href="/" class="nav-link active">ទំព័រដើម</a>
+                <a href="/about" class="nav-link">អំពីយើង</a>
+                <a href="/admin/sneakers" class="nav-link">Admin</a>
+                <a href="/cart" class="cart-icon" title="កន្ត្រកទំនិញ">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" th:text="${cartItemCount}">0</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Footer Fragment -->
+<footer th:fragment="footer" class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>អំពី SneakerX</h3>
+                <p>ផ្សារអនឡាញស្បែកជើងគុណភាពខ្ពស់ ដែលផ្តល់ជូននូវស្បែកជើងថ្មីៗ និងពិសេសពីម៉ាកល្បីៗទូទាំងពិភពលោក។</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>តំណរហាប់</h3>
+                <ul class="footer-links">
+                    <li><a href="/">ទំព័រដើម</a></li>
+                    <li><a href="/cart">កន្ត្រកទំនិញ</a></li>
+                    <li><a href="/about">អំពីយើង</a></li>
+                    <li><a href="#contact">ទាក់ទង</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>ព័ត៌មានថ្មីៗ</h3>
+                <p>ទទួលព័ត៌មានថ្មីៗអំពីការចេញលក់ និងផ្តល់ជូនពិសេសផ្សេងៗ។</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="បញ្ចូលអ៊ីមែលរបស់អ្នក">
+                    <button type="submit" class="newsletter-btn">ចុះឈ្មោះ</button>
+                </form>
+            </div>
+            <div class="footer-section">
+                <h3>ព័ត៌មានទំនាក់ទំនង</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-envelope"></i> info@sneakerx.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Sneaker St, City, State</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SneakerX. រក្សាសិទ្ធិនេះទាំងអស់។ | <a href="#">គោលការណ៍ឯកជនភាព</a> | <a href="#">លក្ខខណ្ឌប្រើប្រាស់</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Common Head Fragment -->
+<head th:fragment="head(title, additionalCss)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - SneakerX'">SneakerX</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <th:block th:if="${additionalCss}">
+        <link rel="stylesheet" th:href="@{${additionalCss}}">
+    </th:block>
+</head>
+
+</html> 

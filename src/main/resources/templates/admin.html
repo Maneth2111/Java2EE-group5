@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="km" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Sneakers', null)}"></head>
+<body>
+<div th:replace="~{fragments :: header(false)}"></div>
+<main class="container" style="padding: 24px 0;">
+    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h1 style="margin:0;">Admin - Sneakers</h1>
+        <a href="/admin/sneakers/new" class="btn btn-primary">Create New</a>
+    </div>
+
+    <div class="card" style="padding:16px;">
+        <table style="width:100%; border-collapse: collapse;">
+            <thead>
+            <tr style="text-align:left; border-bottom:1px solid #eee;">
+                <th style="padding:8px;">ID</th>
+                <th style="padding:8px;">Image</th>
+                <th style="padding:8px;">Name</th>
+                <th style="padding:8px;">Brand</th>
+                <th style="padding:8px;">Price</th>
+                <th style="padding:8px;">Stock</th>
+                <th style="padding:8px;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${sneakers}" style="border-bottom:1px solid #f2f2f2;">
+                <td style="padding:8px;" th:text="${s.id}">1</td>
+                <td style="padding:8px;">
+                    <img th:src="${s.imageUrl}" th:alt="${s.name}" style="width:60px; height:60px; object-fit:cover; border-radius:6px;">
+                </td>
+                <td style="padding:8px;" th:text="${s.name}">Name</td>
+                <td style="padding:8px;" th:text="${s.brand}">Brand</td>
+                <td style="padding:8px;" th:text="'$' + ${#numbers.formatDecimal(s.price,1,2)}">$0.00</td>
+                <td style="padding:8px;" th:text="${s.stockQuantity}">0</td>
+                <td style="padding:8px;">
+                    <a th:href="@{'/admin/sneakers/' + ${s.id} + '/edit'}" class="btn btn-secondary" style="margin-right:8px;">Edit</a>
+                    <form th:action="@{'/admin/sneakers/' + ${s.id} + '/delete'}" method="post" style="display:inline;" onsubmit="return confirm('Delete this sneaker?');">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${sneakers == null or #lists.isEmpty(sneakers)}">
+                <td colspan="7" style="padding:16px; text-align:center; color:#888;">No sneakers found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
